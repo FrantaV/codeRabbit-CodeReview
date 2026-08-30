@@ -25,6 +25,12 @@ class OrderService
         $this->priceCalculator = new PriceCalculator();
     }
 
+    /**
+     * Creates an order for a customer from valid products and quantities.
+     *
+     * @param array $data Order input containing `customer_id` and `items`.
+     * @return array The order result, including success status, order ID, total, and free-shipping flag, or an error message.
+     */
     public function createOrder($data)
     {
         // 1. check basic input
@@ -112,12 +118,25 @@ class OrderService
         return $result;
     }
 
+    /**
+     * Sends a confirmation email containing the order number and total.
+     *
+     * @param string $email The recipient's email address.
+     * @param int $orderId The confirmed order identifier.
+     * @param float $total The order total.
+     */
     private function sendConfirmationEmail($email, $orderId, $total)
     {
         $body = 'Thanks for your order #' . $orderId . '. Total: ' . $total;
         mail($email, 'Order confirmation', $body);
     }
 
+    /**
+     * Converts an order status code into its descriptive label.
+     *
+     * @param int $status The order status code.
+     * @return string The corresponding status label, or `Unknown` for unrecognized codes.
+     */
     public function getOrderStatusLabel($status)
     {
         if ($status == 0) return 'Pending';

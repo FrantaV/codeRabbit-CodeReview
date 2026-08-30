@@ -5,6 +5,12 @@ require_once __DIR__ . '/../models/Order.php';
 
 class OrderRepository
 {
+    /**
+     * Saves an order and its items to the database.
+     *
+     * @param Order $order The order to persist.
+     * @return mixed The generated order ID.
+     */
     public function save(Order $order)
     {
         $conn = Database::getConnection();

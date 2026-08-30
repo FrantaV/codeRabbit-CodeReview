@@ -12,6 +12,12 @@ class PriceCalculator
 
     const TAX_RATE = 0.19;
 
+    /**
+     * Calculates the final total for a collection of items after applying a discount and 19% tax.
+     *
+     * @param iterable $items Items with `price` and `qty` properties.
+     * @return float The total rounded to two decimal places.
+     */
     public function calculateTotal($items, $customer)
     {
         $sum = 0;

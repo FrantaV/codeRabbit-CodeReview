@@ -14,6 +14,9 @@ class OrderController
         $this->productRepo = new ProductRepository();
     }
 
+    /**
+     * Creates an order from the submitted request data and outputs the result as JSON.
+     */
     public function placeOrder()
     {
         $data = $_POST;
@@ -24,6 +27,9 @@ class OrderController
         echo json_encode($result);
     }
 
+    /**
+     * Retrieves a product by its request identifier and outputs the result as JSON.
+     */
     public function getProduct()
     {
         $id = $_GET['id'];
@@ -39,6 +45,9 @@ class OrderController
         }
     }
 
+    /**
+     * Searches for products matching the requested term and outputs the results as JSON.
+     */
     public function searchProducts()
     {
         $term = $_GET['term'];

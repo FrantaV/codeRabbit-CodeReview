@@ -11,6 +11,11 @@ class Database
     private static $user = 'app_user';
     private static $pass = 'Passw0rd123';
 
+    /**
+     * Retrieves the shared Oracle database connection, creating it when necessary.
+     *
+     * @return resource The active Oracle database connection.
+     */
     public static function getConnection()
     {
         if (self::$connection == null) {

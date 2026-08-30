@@ -5,6 +5,12 @@ require_once __DIR__ . '/../models/Customer.php';
 
 class CustomerRepository
 {
+    /**
+     * Retrieves a customer by its identifier.
+     *
+     * @param int $id The customer's identifier.
+     * @return Customer|false The matching customer, or false if no customer is found.
+     */
     public function find($id)
     {
         $conn = Database::getConnection();
@@ -22,6 +28,12 @@ class CustomerRepository
         return new Customer($row['ID'], $row['NAME'], $row['EMAIL'], $row['TYPE']);
     }
 
+    /**
+     * Finds a customer record by email address.
+     *
+     * @param string $email The customer's email address.
+     * @return array|false The fetched customer ID row, or `false` if no matching customer is found.
+     */
     public function findByEmail($email)
     {
         $conn = Database::getConnection();
@@ -35,6 +47,14 @@ class CustomerRepository
         return $row;
     }
 
+    /**
+     * Creates a customer record.
+     *
+     * @param string $name The customer's name.
+     * @param string $email The customer's email address.
+     * @param int $type The customer's type.
+     * @return bool Whether the insert executed successfully.
+     */
     public function create($name, $email, $type)
     {
         $conn = Database::getConnection();
