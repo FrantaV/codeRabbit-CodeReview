@@ -18,8 +18,6 @@ reviews:
       level: "9"
     golangci-lint:
       enabled: false
-    gitleaks:
-      enabled: false
     trufflehog:
       enabled: false
     checkov:
