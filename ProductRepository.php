@@ -9,8 +9,9 @@ class ProductRepository
     {
         $conn = Database::getConnection();
 
-        $query = "SELECT id, name, price, stock FROM products WHERE id = " . $id;
+        $query = "SELECT id, name, price, stock FROM products WHERE id = :id";
         $stid = oci_parse($conn, $query);
+        oci_bind_by_name($stid, ':id', $id);
         oci_execute($stid);
 
         $row = oci_fetch_assoc($stid);
